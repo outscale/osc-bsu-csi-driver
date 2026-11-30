@@ -21,7 +21,7 @@ driver:
   # -- Container image to use
   image: outscale/osc-bsu-csi-driver
   # -- Container image tag to deploy
-  tag: v1.13.1
+  tag: v1.13.1@sha256:ddaf684017787c8c17a6d9c8f35838d5616e65b07aa6e578e53961af5966c93a
   # -- Container image pull policy
   imagePullPolicy: IfNotPresent
 
@@ -239,7 +239,7 @@ sidecars:
     tag: "v2.15.0"
   exporter:
     image: outscale/csi-snapshot-exporter
-    tag: "v0.5.0"
+    tag: "v0.5.0@sha256:f04e6e9d871803eb6dea930cc8155c41d80837ef43225fb9d5db3b8c8b1c452b"
     # -- Port of the metrics endpoint
     metricsPort: "8093"
     additionalArgs: []

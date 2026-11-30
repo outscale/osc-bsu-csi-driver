@@ -63,7 +63,7 @@ Kubernetes: `>=1.25`
 | driver.maxBsuVolumes | string | `""` | Maximum number of volumes that can be attached to a node, autocomputed by default (see [Docs](https://docs.outscale.com/en/userguide/About-Volumes.html)) |
 | driver.name | string | `"bsu.csi.outscale.com"` |  |
 | driver.reservedBsuVolumes | string | `""` | Number of slots to reserve for OS-level volumes when automatically computing maxBsuVolumes |
-| driver.tag | string | `"v1.13.1"` | Container image tag to deploy |
+| driver.tag | string | `"v1.13.1@sha256:ddaf684017787c8c17a6d9c8f35838d5616e65b07aa6e578e53961af5966c93a"` | Container image tag to deploy |
 | driver.updateIOPSOnResize | string | `"tag"` | Update IOPS on resize (never, tag, assume, always) |
 | imagePullSecrets | list | `[]` | Specify image pull secrets |
 | logs.format | string | `"text"` | Format of logs: text or json (requires CSI driver v1.9.0 or later) |
@@ -94,7 +94,7 @@ Kubernetes: `>=1.25`
 | sidecars.exporter.image | string | `"outscale/csi-snapshot-exporter"` |  |
 | sidecars.exporter.metricsPort | string | `"8093"` | Port of the metrics endpoint |
 | sidecars.exporter.resources | object | `{}` | Sidecar resources. If not set, the top-level resources will be used. |
-| sidecars.exporter.tag | string | `"v0.5.0"` |  |
+| sidecars.exporter.tag | string | `"v0.5.0@sha256:f04e6e9d871803eb6dea930cc8155c41d80837ef43225fb9d5db3b8c8b1c452b"` |  |
 | sidecars.kubeAPI.QPS | int | `20` | Maximum allowed number of queries per second to the Kubernetes API |
 | sidecars.kubeAPI.burst | int | `100` | Allowed burst over QPS |
 | sidecars.leaderElection | object | `{"leaseDuration":null,"renewDeadline":null,"retryPeriod":null}` | leaderElection config for all sidecars |

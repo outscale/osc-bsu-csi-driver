@@ -56,10 +56,11 @@ func (m Mode) HasNode() bool {
 	return m == NodeMode || m == AllMode
 }
 
-var (
-	DriverName  = DefaultDriverName
-	TopologyKey = "topology." + DriverName + "/zone"
-)
+var DriverName = DefaultDriverName
+
+func TopologyKey() string {
+	return "topology." + DriverName + "/zone"
+}
 
 const (
 	DefaultDriverName = "bsu.csi.outscale.com"

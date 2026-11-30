@@ -59,11 +59,11 @@ func TestGetOptions(t *testing.T) {
 		}, additionalArgs...)
 
 		if withServerOptions {
-			args = append(args, "-"+endpointFlagName+"="+endpoint)
+			args = append(args, "--"+endpointFlagName+"="+endpoint)
 		}
 		if withControllerOptions {
-			args = append(args, "-"+extraVolumeTagsFlagName+"="+extraVolumeTagKey+"="+extraVolumeTagValue)
-			args = append(args, "-"+extraSnapshotTagsFlagName+"="+extraSnapshotTagKey+"="+extraSnapshotTagValue)
+			args = append(args, "--"+extraVolumeTagsFlagName+"="+extraVolumeTagKey+"="+extraVolumeTagValue)
+			args = append(args, "--"+extraSnapshotTagsFlagName+"="+extraSnapshotTagKey+"="+extraSnapshotTagValue)
 		}
 
 		oldArgs := os.Args
@@ -111,6 +111,11 @@ func TestGetOptions(t *testing.T) {
 		options := testFunc(t, []string{"node", "--luks-open-flags=--perf-no_read_workqueue", "--luks-open-flags=--perf-no_write_workqueue"}, true, false, true)
 		assert.Equal(t, []string{"--perf-no_read_workqueue", "--perf-no_write_workqueue"}, options.NodeOptions.LuksOpenFlags)
 	})
+	t.Run("name flag", func(t *testing.T) {
+		_ = testFunc(t, []string{"node", "--name", "foo"}, true, false, true)
+		assert.Equal(t, "foo", driver.DriverName)
+		assert.Equal(t, "topology.foo/zone", driver.TopologyKey())
+	})
 	t.Run("version flag specified", func(t *testing.T) {
 		oldOSExit := osExit
 		defer func() { osExit = oldOSExit }()
@@ -125,7 +130,7 @@ func TestGetOptions(t *testing.T) {
 		defer func() { os.Args = oldArgs }()
 		os.Args = []string{
 			"osc-bsu-csi-driver",
-			"-version",
+			"--version",
 		}
 
 		flagSet := pflag.NewFlagSet("test-flagset", pflag.ContinueOnError)

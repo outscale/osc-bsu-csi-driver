@@ -492,7 +492,7 @@ func pickAvailabilityZone(requirement *csi.TopologyRequirement) string {
 	}
 	for _, topology := range requirement.GetPreferred() {
 		segments := ptr.FromMap(topology.GetSegments())
-		zone, exists := segments[TopologyKey]
+		zone, exists := segments[TopologyKey()]
 		if exists {
 			return zone
 		}
@@ -503,7 +503,7 @@ func pickAvailabilityZone(requirement *csi.TopologyRequirement) string {
 	}
 	for _, topology := range requirement.GetRequisite() {
 		segments := ptr.FromMap(topology.GetSegments())
-		zone, exists := segments[TopologyKey]
+		zone, exists := segments[TopologyKey()]
 		if exists {
 			return zone
 		}
@@ -534,7 +534,7 @@ func newCreateVolumeResponse(vol *cloud.Volume, volumeContextExtra map[string]st
 			VolumeContext: volumeContextExtra,
 			AccessibleTopology: []*csi.Topology{
 				{
-					Segments: map[string]string{TopologyKey: vol.AvailabilityZone},
+					Segments: map[string]string{TopologyKey(): vol.AvailabilityZone},
 				},
 			},
 			ContentSource: src,

@@ -107,7 +107,7 @@ func GetOptions(fs *pflag.FlagSet) *Options {
 	}
 
 	if err := logsv1.ValidateAndApply(logOptions, nil); err != nil {
-		klog.Fatalln(err)
+		klog.Warning(err)
 	}
 
 	return &Options{

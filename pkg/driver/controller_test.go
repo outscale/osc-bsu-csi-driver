@@ -664,7 +664,7 @@ func TestCreateVolume(t *testing.T) {
 			AccessibilityRequirements: &csi.TopologyRequirement{
 				Requisite: []*csi.Topology{
 					{
-						Segments: map[string]string{TopologyKey: expZone},
+						Segments: map[string]string{TopologyKey(): expZone},
 					},
 				},
 			},
@@ -677,7 +677,7 @@ func TestCreateVolume(t *testing.T) {
 			AccessibilityRequirements: &csi.TopologyRequirement{
 				Requisite: []*csi.Topology{
 					{
-						Segments: map[string]string{TopologyKey: expZone},
+						Segments: map[string]string{TopologyKey(): expZone},
 					},
 				},
 			},
@@ -688,7 +688,7 @@ func TestCreateVolume(t *testing.T) {
 			VolumeContext: map[string]string{},
 			AccessibleTopology: []*csi.Topology{
 				{
-					Segments: map[string]string{TopologyKey: expZone},
+					Segments: map[string]string{TopologyKey(): expZone},
 				},
 			},
 		}
@@ -932,12 +932,12 @@ func TestPickAvailabilityZone(t *testing.T) {
 			requirement: &csi.TopologyRequirement{
 				Requisite: []*csi.Topology{
 					{
-						Segments: map[string]string{TopologyKey: expZone},
+						Segments: map[string]string{TopologyKey(): expZone},
 					},
 				},
 				Preferred: []*csi.Topology{
 					{
-						Segments: map[string]string{TopologyKey: expZone},
+						Segments: map[string]string{TopologyKey(): expZone},
 					},
 				},
 			},
@@ -948,7 +948,7 @@ func TestPickAvailabilityZone(t *testing.T) {
 			requirement: &csi.TopologyRequirement{
 				Requisite: []*csi.Topology{
 					{
-						Segments: map[string]string{TopologyKey: expZone},
+						Segments: map[string]string{TopologyKey(): expZone},
 					},
 				},
 			},
@@ -970,7 +970,7 @@ func TestPickAvailabilityZone(t *testing.T) {
 			requirement: &csi.TopologyRequirement{
 				Requisite: []*csi.Topology{
 					{
-						Segments: map[string]string{TopologyKey: expZone, TopologyK8sKey: expZone},
+						Segments: map[string]string{TopologyKey(): expZone, TopologyK8sKey: expZone},
 					},
 				},
 			},

@@ -51,7 +51,7 @@ func (d *bsuCSIDriver) GetDynamicProvisionStorageClass(parameters map[string]str
 			{
 				MatchLabelExpressions: []corev1.TopologySelectorLabelRequirement{
 					{
-						Key:    bsucsidriver.TopologyKey,
+						Key:    bsucsidriver.TopologyKey(),
 						Values: allowedTopologyValues,
 					},
 				},

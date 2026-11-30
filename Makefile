@@ -99,7 +99,7 @@ verify:
 
 .PHONY: test
 test:
-	go test -v -race ./pkg/... ./helm/osc-bsu-csi-driver/...
+	go test -v -race ./pkg/... ./helm/osc-bsu-csi-driver/... ./cmd/...
 
 .PHONY: test-sanity
 test-sanity:

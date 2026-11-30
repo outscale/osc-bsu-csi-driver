@@ -609,7 +609,7 @@ func (s *nodeService) NodeGetCapabilities(ctx context.Context, req *csi.NodeGetC
 
 func (s *nodeService) NodeGetInfo(ctx context.Context, req *csi.NodeGetInfoRequest) (*csi.NodeGetInfoResponse, error) {
 	topology := &csi.Topology{
-		Segments: map[string]string{TopologyKey: s.subRegion},
+		Segments: map[string]string{TopologyKey(): s.subRegion},
 	}
 	maxVolumes, err := s.getVolumesLimit(ctx)
 	if err != nil {

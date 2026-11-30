@@ -1895,7 +1895,7 @@ func TestNodeGetInfo(t *testing.T) {
 			assert.Equal(t, tc.instanceID, resp.GetNodeId(), "Invalid node ID")
 
 			at := resp.GetAccessibleTopology()
-			assert.Equal(t, tc.subRegion, at.Segments[TopologyKey], "Invalid topology")
+			assert.Equal(t, tc.subRegion, at.Segments[TopologyKey()], "Invalid topology")
 
 			assert.Equal(t, tc.expMaxVolumes, resp.GetMaxVolumesPerNode(), "Invalid max volumes per node")
 		})

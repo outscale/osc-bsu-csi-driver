@@ -96,7 +96,7 @@ func TestHelmTemplate_Deployment(t *testing.T) {
 		assert.Equal(t, int32(2), *dep.Spec.Replicas)
 		require.Len(t, dep.Spec.Template.Spec.Containers, 6)
 		manager := dep.Spec.Template.Spec.Containers[0]
-		assert.Equal(t, "outscale/osc-bsu-csi-driver:v1.13.1@sha256:ddaf684017787c8c17a6d9c8f35838d5616e65b07aa6e578e53961af5966c93a", manager.Image)
+		assert.Equal(t, "outscale/osc-bsu-csi-driver:v1.13.2@sha256:c4a8c986bdc72e05032315f63df67ff1d3de1d566df4e14484d7909a597d5ac6", manager.Image)
 		assert.Equal(t, []string{
 			"controller",
 			"--name=bsu.csi.outscale.com",
@@ -410,7 +410,7 @@ func TestHelmTemplate_DaemonSet(t *testing.T) {
 		dep := getDaemonSet(t)
 		require.Len(t, dep.Spec.Template.Spec.Containers, 3)
 		manager := dep.Spec.Template.Spec.Containers[0]
-		assert.Equal(t, "outscale/osc-bsu-csi-driver:v1.13.1@sha256:ddaf684017787c8c17a6d9c8f35838d5616e65b07aa6e578e53961af5966c93a", manager.Image)
+		assert.Equal(t, "outscale/osc-bsu-csi-driver:v1.13.2@sha256:c4a8c986bdc72e05032315f63df67ff1d3de1d566df4e14484d7909a597d5ac6", manager.Image)
 		assert.Equal(t, []string{
 			"node",
 			"--name=bsu.csi.outscale.com",

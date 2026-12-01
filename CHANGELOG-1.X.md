@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.3.2-helm](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v2.3.2-helm) - 2026-12-01
+
+### 📦 Dependency updates
+
 ## [v2.2.0-helm](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v2.2.0-helm) - 2026-09-09
 
 ### 📦 Dependency updates

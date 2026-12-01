@@ -1,5 +1,65 @@
 # Changelog
 
+## [v2.3.2-helm](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v2.3.2-helm) - 2026-12-01
+
+### 📦 Dependency updates
+* ⬆️ deps(helm-values): pin dependencies by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1319
+
+## [v1.13.2](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v1.13.2) - 2026-12-01
+
+### 🐛 Fixed
+* 🐛 fix: invalid topology with user-defined name by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1318
+### 📦 Dependency updates
+* ⬆️ deps(gomod): update module golang.org/x/sys to v0.50.0 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1261
+
+## [v2.3.1-helm](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v2.3.1-helm) - 2026-11-17
+
+### 📦 Dependency updates
+* ⬆️ deps(helm): bump driver to v1.13.1 & exporter sidecar to v0.5.0 by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1315
+
+## [v1.13.1](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v1.13.1) - 2026-11-17
+
+### 🛠️ Changed / Refactoring
+* 🔥 cleanup: drop unreacheable code by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1314
+### 🐛 Fixed
+* 🐛 fix(ControllerModifyVolume): never update iops on a gp2 volume by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1301
+* 🐛 fix(NodeStageVolume): detect an already staged volume through a symlinked device path by @sebglon in https://github.com/outscale/osc-bsu-csi-driver/pull/1313
+### 📦 Dependency updates
+* ⬆️ deps(dockerfile): update debian:12 docker digest to 854dd8a by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1294
+* ⬆️ deps(gomod): update kubernetes monorepo to v0.36.5 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1248
+* ⬆️ deps(gomod): update go toolchain directive to v1.27.4 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1302
+* ⬆️ deps(dockerfile): update debian:12 docker digest to 268fb24 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1303
+* ⬆️ deps(gomod): update module github.com/outscale/osc-sdk-go/v3 to v3.0.0-rc.6 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1304
+* ⬆️ deps(gomod): update module google.golang.org/grpc to v1.85.0 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1275
+
+## [v2.3.0-helm](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v2.3.0-helm) - 2026-10-21
+
+### ✨ Added
+* 📈 feat(helm): configure Prometheus podMonitors by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1286
+
+## [v1.13.0](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v1.13.0) - 2026-10-20
+
+### ✨ Added
+* ✨ feat: update iops on resized iopsPerGB volumes by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1265
+* ✨ feat(node): add block device stats metrics by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1276
+* ✨ feat(metrics): add GRPC metrics by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1277
+* ✨ feat(controller): add volume iops metric by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1281
+* 📈 feat(helm): configure Prometheus podMonitors by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1286
+### 🛠️ Changed / Refactoring
+* 🔒️ security: sanitize logs by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1258
+* 🚨 lint: linter fixes by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1273
+### 📝 Documentation
+* 📝 doc(examples): fix VolumeAttributesClass example by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1285
+### 🗑️ Removed
+* 🔥 cleanup(node/controller): drop GRPC metric by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1282
+### 🐛 Fixed
+* 🐛 fix(ControllerModifyVolume): create or update iopsPerGB tags by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1284
+### 📦 Dependency updates
+* ⬆️ deps(gomod): update module github.com/stretchr/testify to v1.12.1 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1237
+* ⬆️ deps(gomod): update go toolchain directive to v1.27.2 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1288
+* ⬆️ deps(dockerfile): update debian:12 docker digest to 2c037a0 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1266
+* ⬆️ deps(gomod): update go toolchain directive to v1.27.3 by @Open-Source-Bot in https://github.com/outscale/osc-bsu-csi-driver/pull/1292
+
 ## [v2.2.0-helm](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v2.2.0-helm) - 2026-09-09
 
 ### 📦 Dependency updates

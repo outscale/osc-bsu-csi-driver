@@ -1,0 +1,78 @@
+name: Helm E2E
+
+on:
+  pull_request:
+    paths:
+      - "helm/osc-bsu-csi-driver/Chart.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  e2e:
+    runs-on: [self-hosted, linux, kube]
+    steps:
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: ⬇️ Install kubectl
+      uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
+      with:
+        version: v1.34.9
+    - name: ⬇️ Install helm
+      uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+      with:
+        version: v4.3.0
+    - name: ⬇️ Install Go
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: 'go.mod'
+    - name: 🧹 Frieza
+      id: secrets
+      uses: outscale/.github/vault-frieza-clean@cc76c3e03f3c7a83a09914b1ed65b7fea5605fb8 # v1.5.1
+      with:
+        vault_role: outscale-osc-bsu-csi-driver
+        exclude_resource_types: access_key
+    - name: ⬇️ Install octl
+      uses: outscale/octl/.github/actions/setup_octl@60c639f13909e9d8adc8e281a0ba86da9c6199d2 # v0.0.36
+      with:
+        OSC_ACCESS_KEY: ${{ steps.secrets.outputs.access_key }}
+        OSC_SECRET_KEY: ${{ steps.secrets.outputs.secret_key }}
+        OSC_REGION: ${{ steps.secrets.outputs.region }}
+    - name: 👷 Deploy test cluster
+      id: caposc
+      uses: outscale/.github/kube-setup@cc76c3e03f3c7a83a09914b1ed65b7fea5605fb8 # v1.5.1
+      timeout-minutes: 40
+      with:
+        OSC_REGION: ${{ steps.secrets.outputs.region }}
+        CLUSTER_NAME: ${{ steps.secrets.outputs.osc_account }}
+        IMAGE_NAME: ${{ vars.IMG_MANAGEMENT }}
+        CCM: true
+        ALLOW_FROM: ${{ vars.ALLOW_FROM }}
+        vault_role: outscale-osc-bsu-csi-driver
+        vault_token: ${{ steps.secrets.outputs.vault_token }}
+    - name: 👷 Install CSI
+      run: |
+        octl kube secret --name osc-csi-bsu | kubectl apply -f -
+        kubectl apply -f https://raw.githubusercontent.com/kubernetes-csi/external-snapshotter/release-8.6/client/config/crd/snapshot.storage.k8s.io_volumesnapshotclasses.yaml
+        kubectl apply -f https://raw.githubusercontent.com/kubernetes-csi/external-snapshotter/release-8.6/client/config/crd/snapshot.storage.k8s.io_volumesnapshotcontents.yaml
+        kubectl apply -f https://raw.githubusercontent.com/kubernetes-csi/external-snapshotter/release-8.6/client/config/crd/snapshot.storage.k8s.io_volumesnapshots.yaml
+        kubectl apply -f https://raw.githubusercontent.com/kubernetes-csi/external-snapshotter/release-8.6/deploy/kubernetes/snapshot-controller/rbac-snapshot-controller.yaml
+        kubectl apply -f https://raw.githubusercontent.com/kubernetes-csi/external-snapshotter/release-8.6/deploy/kubernetes/snapshot-controller/setup-snapshot-controller.yaml
+        helm upgrade --install --wait --wait-for-jobs  osc-bsu-csi-driver ./helm/osc-bsu-csi-driver --namespace kube-system --set driver.enableVolumeSnapshot=true --set cloud.region=${OSC_REGION}
+      env:
+        KUBECONFIG: "${{ github.workspace }}/workload.kubeconfig"
+    - name: 🧪 Run e2e tests
+      run: make test-e2e
+      timeout-minutes: 120
+      env:
+        KUBECONFIG: "${{ github.workspace }}/workload.kubeconfig"
+        OSC_REGION: ${{ steps.secrets.outputs.region }}
+    - name: 🧹 Teardown test cluster
+      if: ${{ always() }}
+      uses: outscale/.github/kube-teardown@cc76c3e03f3c7a83a09914b1ed65b7fea5605fb8 # v1.5.1
+      with:
+        CLUSTER_NAME: ${{ steps.secrets.outputs.osc_account }}

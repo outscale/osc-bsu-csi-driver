@@ -10,7 +10,8 @@ on:
       - "Dockerfile"
       - "Makefile"
       - "go.*"
-      - "helm/osc-bsu-csi-driver/**.yaml"
+      - "helm/osc-bsu-csi-driver/templates/**.yaml"
+      - "helm/osc-bsu-csi-driver/templates/values.yaml"
       - ".github/workflows/e2e.yml"
   workflow_dispatch:
 

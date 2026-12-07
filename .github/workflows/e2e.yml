@@ -73,7 +73,7 @@ jobs:
         vault_role: outscale-osc-bsu-csi-driver
         exclude_resource_types: access_key
     - name: ⬇️ Install octl
-      uses: outscale/octl/.github/actions/setup_octl@60c639f13909e9d8adc8e281a0ba86da9c6199d2 # v0.0.36
+      uses: outscale/octl/.github/actions/setup_octl@3a93582b17339ef8f02147b5a4921d769423f438 # v0.0.37
       with:
         OSC_ACCESS_KEY: ${{ steps.secrets.outputs.access_key }}
         OSC_SECRET_KEY: ${{ steps.secrets.outputs.secret_key }}

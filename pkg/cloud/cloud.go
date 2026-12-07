@@ -32,7 +32,7 @@ import (
 	"github.com/outscale/osc-bsu-csi-driver/cmd/options"
 	dm "github.com/outscale/osc-bsu-csi-driver/pkg/cloud/devicemanager"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/util"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/samber/lo"
 	"k8s.io/klog/v2"
 )

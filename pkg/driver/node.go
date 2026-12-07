@@ -33,7 +33,6 @@ import (
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/internal"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/k8s"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/luks"
-	"github.com/samber/lo"
 	"golang.org/x/sys/unix"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -859,11 +858,11 @@ func (s *nodeService) getVolumesLimit(ctx context.Context) (int64, error) {
 	}
 
 	// count attached volumes
-	mappings, err := metadata.GetDeviceMappings(ctx)
+	mappings, err := metadata.GetDevices(ctx)
 	if err != nil {
 		return -1, fmt.Errorf("list device mappings: %w", err)
 	}
-	volumes := len(lo.UniqValues(mappings))
+	volumes := len(mappings) - 1 // the list contains ami and root, both pointing to the root device.
 	logger.V(4).Info("Attached volumes", "count", volumes)
 
 	// count PVC

@@ -14,7 +14,7 @@ import (
 	reflect "reflect"
 
 	cloud "github.com/outscale/osc-bsu-csi-driver/pkg/cloud"
-	osc "github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	osc "github.com/outscale/osc-sdk-go/services/osc/v3"
 	gomock "go.uber.org/mock/gomock"
 )
 

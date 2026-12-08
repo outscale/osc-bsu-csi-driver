@@ -1,5 +1,11 @@
 # Changelog
 
+## [v1.13.3](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v1.13.3) - 2026-12-08
+
+### 🛠️ Changed / Refactoring
+* ⚡️ perfs(node): reduce the number of metadatacall when computing volume limit by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1328
+
+
 ## [v2.3.2-helm](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v2.3.2-helm) - 2026-12-01
 
 ### 📦 Dependency updates

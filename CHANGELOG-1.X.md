@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.3-helm](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v2.3.3-helm) - 2026-12-08
+
+### 🛠️ Changed / Refactoring
+* 🚀 Helm v2.3.3 by @jfbus in https://github.com/outscale/osc-bsu-csi-driver/pull/1331
+
+
 ## [v1.13.3](https://github.com/outscale/osc-bsu-csi-driver/releases/tag/v1.13.3) - 2026-12-08
 
 ### 🛠️ Changed / Refactoring

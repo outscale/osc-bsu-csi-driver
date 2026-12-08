@@ -1,6 +1,6 @@
 # osc-bsu-csi-driver
 
-![Version: 2.3.2](https://img.shields.io/badge/Version-2.3.2-informational?style=flat-square) ![AppVersion: v1.13.2](https://img.shields.io/badge/AppVersion-v1.13.2-informational?style=flat-square)
+![Version: 2.3.3](https://img.shields.io/badge/Version-2.3.3-informational?style=flat-square) ![AppVersion: v1.13.3](https://img.shields.io/badge/AppVersion-v1.13.3-informational?style=flat-square)
 
 A Helm chart for the Outscale BSU CSI Driver
 
@@ -63,7 +63,7 @@ Kubernetes: `>=1.25`
 | driver.maxBsuVolumes | string | `""` | Maximum number of volumes that can be attached to a node, autocomputed by default (see [Docs](https://docs.outscale.com/en/userguide/About-Volumes.html)) |
 | driver.name | string | `"bsu.csi.outscale.com"` |  |
 | driver.reservedBsuVolumes | string | `""` | Number of slots to reserve for OS-level volumes when automatically computing maxBsuVolumes |
-| driver.tag | string | `"v1.13.2@sha256:c4a8c986bdc72e05032315f63df67ff1d3de1d566df4e14484d7909a597d5ac6"` | Container image tag to deploy |
+| driver.tag | string | `"v1.13.3@sha256:f79c23ea98830f940c57baa13693d9204fb4f9d4eb93a4473a203daab1f11da1"` | Container image tag to deploy |
 | driver.updateIOPSOnResize | string | `"tag"` | Update IOPS on resize (never, tag, assume, always) |
 | imagePullSecrets | list | `[]` | Specify image pull secrets |
 | logs.format | string | `"text"` | Format of logs: text or json (requires CSI driver v1.9.0 or later) |

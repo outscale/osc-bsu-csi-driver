@@ -7,11 +7,12 @@ on:
       - main
     paths:
       - "**.go"
+      - "!helm/osc-bsu-csi-driver/*.go"
       - "Dockerfile"
       - "Makefile"
       - "go.*"
       - "helm/osc-bsu-csi-driver/templates/**.yaml"
-      - "helm/osc-bsu-csi-driver/templates/values.yaml"
+      - "helm/osc-bsu-csi-driver/values.yaml"
       - ".github/workflows/e2e.yml"
   workflow_dispatch:
 

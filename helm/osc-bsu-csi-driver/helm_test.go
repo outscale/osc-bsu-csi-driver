@@ -393,6 +393,29 @@ func TestHelmTemplate_Deployment(t *testing.T) {
 			assert.Contains(t, container.Args, "--timeout=10m", container.Name)
 		}
 	})
+
+	t.Run("VolumeAttributesClass feature gate is not configured for current versions", func(t *testing.T) {
+		dep := getDeployment(t,
+			"driver.enableVolumeAttributesClass=true")
+		for _, container := range dep.Spec.Template.Spec.Containers {
+			assert.NotContains(t, container.Args, "--feature-gates=VolumeAttributesClass=true", container.Name)
+		}
+	})
+
+	t.Run("VolumeAttributesClass feature gate is configured for old versions", func(t *testing.T) {
+		dep := getDeployment(t,
+			"driver.enableVolumeAttributesClass=true",
+			"driver.enableVolumeAttributesClass=true",
+			"sidecars.resizer.tag=v1.99.99",
+			"sidecars.provisioner.tag=v5.99.99",
+		)
+		for _, container := range dep.Spec.Template.Spec.Containers {
+			if container.Name != "csi-resizer" && container.Name != "csi-provisioner" {
+				continue
+			}
+			assert.Contains(t, container.Args, "--feature-gates=VolumeAttributesClass=true", container.Name)
+		}
+	})
 }
 
 func TestHelmTemplate_DaemonSet(t *testing.T) {

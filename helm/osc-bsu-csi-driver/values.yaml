@@ -193,7 +193,7 @@ sidecars:
 
   provisioner:
     image: registry.k8s.io/sig-storage/csi-provisioner
-    tag: "v6.1.1"
+    tag: "v6.1.1@sha256:d992c36d4ddd6dfa37c81b487e5a673920e1360e2977eb779051df8da1c5787d"
     # -- Port of the metrics endpoint
     metricsPort: "8089"
     additionalArgs: []
@@ -202,7 +202,7 @@ sidecars:
     workerThreads: 100
   attacher:
     image: registry.k8s.io/sig-storage/csi-attacher
-    tag: "v4.12.0"
+    tag: "v4.12.0@sha256:b9dc9a714a484ccdeeb6f86d88d4db9b7a5ecfc5a55da6db3a60bb3fa33c278a"
     # -- Port of the metrics endpoint
     metricsPort: "8090"
     additionalArgs: []
@@ -211,7 +211,7 @@ sidecars:
     workerThreads: 100
   snapshotter:
     image: registry.k8s.io/sig-storage/csi-snapshotter
-    tag: "v8.6.0"
+    tag: "v8.6.0@sha256:42af0929bcd60a43499825c078a60ff0534e08af8fbeb283aa391be40feb9f3e"
     # -- Port of the metrics endpoint
     metricsPort: "8091"
     additionalArgs: []
@@ -220,14 +220,14 @@ sidecars:
     workerThreads: 100
   livenessProbe:
     image: registry.k8s.io/sig-storage/livenessprobe
-    tag: "v2.16.0"
+    tag: "v2.16.0@sha256:88092d100909918ae0a768956cf78c88bc59cd7232720f7cdbdfb5d2e235001e"
     # -- Port of the liveness of the main container
     port: "9808"
     # -- Sidecar resources. If not set, the node or top-level resources will be used.
     resources: {}
   resizer:
     image: registry.k8s.io/sig-storage/csi-resizer
-    tag: "v2.2.1"
+    tag: "v2.2.1@sha256:ea1d25e23479000c7e8eeb92d827df66258df4e482ca054c5e7ce3fc0f5c41a5"
     # -- Port of the metrics endpoint
     metricsPort: "8092"
     additionalArgs: []
@@ -236,7 +236,7 @@ sidecars:
     workerThreads: 100
   nodeDriverRegistrar:
     image: registry.k8s.io/sig-storage/csi-node-driver-registrar
-    tag: "v2.15.0"
+    tag: "v2.15.0@sha256:11f199f6bec47403b03cb49c79a41f445884b213b382582a60710b8c6fdc316a"
   exporter:
     image: outscale/csi-snapshot-exporter
     tag: "v0.5.0@sha256:f04e6e9d871803eb6dea930cc8155c41d80837ef43225fb9d5db3b8c8b1c452b"

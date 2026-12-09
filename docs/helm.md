@@ -87,7 +87,7 @@ Kubernetes: `>=1.25`
 | sidecars.attacher.image | string | `"registry.k8s.io/sig-storage/csi-attacher"` |  |
 | sidecars.attacher.metricsPort | string | `"8090"` | Port of the metrics endpoint |
 | sidecars.attacher.resources | object | `{}` | Sidecar resources. If not set, the top-level resources will be used. |
-| sidecars.attacher.tag | string | `"v4.12.0"` |  |
+| sidecars.attacher.tag | string | `"v4.12.0@sha256:b9dc9a714a484ccdeeb6f86d88d4db9b7a5ecfc5a55da6db3a60bb3fa33c278a"` |  |
 | sidecars.attacher.workerThreads | int | `100` |  |
 | sidecars.automaxprocs | bool | `true` | Automatically configure GOMAXPROCS based on container allocated resources. |
 | sidecars.exporter.additionalArgs | list | `[]` |  |
@@ -101,21 +101,21 @@ Kubernetes: `>=1.25`
 | sidecars.livenessProbe.image | string | `"registry.k8s.io/sig-storage/livenessprobe"` |  |
 | sidecars.livenessProbe.port | string | `"9808"` | Port of the liveness of the main container |
 | sidecars.livenessProbe.resources | object | `{}` | Sidecar resources. If not set, the node or top-level resources will be used. |
-| sidecars.livenessProbe.tag | string | `"v2.16.0"` |  |
+| sidecars.livenessProbe.tag | string | `"v2.16.0@sha256:88092d100909918ae0a768956cf78c88bc59cd7232720f7cdbdfb5d2e235001e"` |  |
 | sidecars.metrics | bool | `false` | activates the metrics HTTP endpoint on sidecars. See each sidecar for port definition. |
 | sidecars.nodeDriverRegistrar.image | string | `"registry.k8s.io/sig-storage/csi-node-driver-registrar"` |  |
-| sidecars.nodeDriverRegistrar.tag | string | `"v2.15.0"` |  |
+| sidecars.nodeDriverRegistrar.tag | string | `"v2.15.0@sha256:11f199f6bec47403b03cb49c79a41f445884b213b382582a60710b8c6fdc316a"` |  |
 | sidecars.provisioner.additionalArgs | list | `[]` |  |
 | sidecars.provisioner.image | string | `"registry.k8s.io/sig-storage/csi-provisioner"` |  |
 | sidecars.provisioner.metricsPort | string | `"8089"` | Port of the metrics endpoint |
 | sidecars.provisioner.resources | object | `{}` |  |
-| sidecars.provisioner.tag | string | `"v6.1.1"` |  |
+| sidecars.provisioner.tag | string | `"v6.1.1@sha256:d992c36d4ddd6dfa37c81b487e5a673920e1360e2977eb779051df8da1c5787d"` |  |
 | sidecars.provisioner.workerThreads | int | `100` |  |
 | sidecars.resizer.additionalArgs | list | `[]` |  |
 | sidecars.resizer.image | string | `"registry.k8s.io/sig-storage/csi-resizer"` |  |
 | sidecars.resizer.metricsPort | string | `"8092"` | Port of the metrics endpoint |
 | sidecars.resizer.resources | object | `{}` | Sidecar resources. If not set, the top-level resources will be used. |
-| sidecars.resizer.tag | string | `"v2.2.1"` |  |
+| sidecars.resizer.tag | string | `"v2.2.1@sha256:ea1d25e23479000c7e8eeb92d827df66258df4e482ca054c5e7ce3fc0f5c41a5"` |  |
 | sidecars.resizer.workerThreads | int | `100` |  |
 | sidecars.resources | object | `{}` | Default sidecar resources, unless set at the sidecar level. |
 | sidecars.securityContext | object | `{"allowPrivilegeEscalation":false,"readOnlyRootFilesystem":true,"seccompProfile":{"type":"RuntimeDefault"}}` | securityContext config for all sidecars. |
@@ -123,7 +123,7 @@ Kubernetes: `>=1.25`
 | sidecars.snapshotter.image | string | `"registry.k8s.io/sig-storage/csi-snapshotter"` |  |
 | sidecars.snapshotter.metricsPort | string | `"8091"` | Port of the metrics endpoint |
 | sidecars.snapshotter.resources | object | `{}` | Sidecar resources. If not set, the top-level resources will be used. |
-| sidecars.snapshotter.tag | string | `"v8.6.0"` |  |
+| sidecars.snapshotter.tag | string | `"v8.6.0@sha256:42af0929bcd60a43499825c078a60ff0534e08af8fbeb283aa391be40feb9f3e"` |  |
 | sidecars.snapshotter.workerThreads | int | `100` |  |
 | sidecars.timeout | string | `"5m"` | Timeout for sidecars calls to the CSI driver |
 

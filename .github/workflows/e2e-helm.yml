@@ -44,7 +44,7 @@ jobs:
         OSC_REGION: ${{ steps.secrets.outputs.region }}
     - name: 👷 Deploy test cluster
       id: caposc
-      uses: outscale/.github/kube-setup@e130af4534ec123bf557b14363c9af5582657c95 # v1.5.3
+      uses: outscale/.github/kube-setup@b91220f78106379c55d823c50c99e491cbd693c9 # v1.5.3
       timeout-minutes: 40
       with:
         OSC_REGION: ${{ steps.secrets.outputs.region }}

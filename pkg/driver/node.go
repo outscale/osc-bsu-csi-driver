@@ -27,12 +27,14 @@ import (
 	"strings"
 
 	csi "github.com/container-storage-interface/spec/lib/go/csi"
-	"github.com/outscale/goutils/sdk/metadata"
+	"github.com/outscale/goutils/k8s/sdk"
 	"github.com/outscale/goutils/sdk/ptr"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/consts"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/internal"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/k8s"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/luks"
+	"github.com/outscale/osc-bsu-csi-driver/pkg/util"
+	"github.com/outscale/osc-sdk-go/services/metadata/v3"
 	"golang.org/x/sys/unix"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -87,6 +89,8 @@ type nodeService struct {
 	subRegion     string
 	nodeName      string
 
+	metadata metadata.ClientInterface
+
 	mounter  Mounter
 	inFlight *internal.InFlight
 
@@ -108,11 +112,15 @@ func newNodeService(ctx context.Context, nodeName string, driverOptions *DriverO
 		srv.mounter = newNodeMounter()
 	}
 	var err error
-	srv.instanceID, err = metadata.GetInstanceID(ctx)
+	srv.metadata, err = sdk.NewMetadataClient(ctx, util.GetUserAgent())
+	if err != nil {
+		return nodeService{}, fmt.Errorf("new metadata client: %w", err)
+	}
+	srv.instanceID, err = srv.metadata.GetInstanceID(ctx)
 	if err != nil {
 		return nodeService{}, err
 	}
-	srv.subRegion, err = metadata.GetSubregion(ctx)
+	srv.subRegion, err = srv.metadata.GetSubregion(ctx)
 	if err != nil {
 		return nodeService{}, err
 	}
@@ -858,7 +866,7 @@ func (s *nodeService) getVolumesLimit(ctx context.Context) (int64, error) {
 	}
 
 	// count attached volumes
-	mappings, err := metadata.GetDevices(ctx)
+	mappings, err := s.metadata.GetDevices(ctx)
 	if err != nil {
 		return -1, fmt.Errorf("list device mappings: %w", err)
 	}

@@ -150,10 +150,7 @@ func TestCreateVolume(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithCancel(t.Context())
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 			if tc.firstState == "" {
 				tc.firstState = osc.VolumeStateAvailable
 			}
@@ -222,7 +219,7 @@ func TestCreateVolume(t *testing.T) {
 				}
 			}
 
-			vol, err := c.CreateVolume(ctx, tc.volumeName, tc.volOptions)
+			vol, err := c.CreateVolume(t.Context(), tc.volumeName, tc.volOptions)
 			if tc.expErr != nil {
 				require.EqualError(t, err, tc.expErr.Error())
 			} else {
@@ -242,10 +239,7 @@ func TestCreateVolume(t *testing.T) {
 
 		mockCtrl := gomock.NewController(t)
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
-		ctx, cancel := context.WithCancel(t.Context())
-		defer cancel()
-		c.Start(ctx)
+		c := newCloud(t, mockOscInterface)
 
 		firstVolume := osc.Volume{}
 		firstVolume.VolumeId = volumeID
@@ -266,7 +260,7 @@ func TestCreateVolume(t *testing.T) {
 			mockOscInterface.EXPECT().ReadVolumes(gomock.Any(), gomock.Any()).Return(nil, errors.New("an error")),
 		)
 
-		vol, err := c.CreateVolume(ctx, volName, &VolumeOptions{
+		vol, err := c.CreateVolume(t.Context(), volName, &VolumeOptions{
 			SubRegion:     "az",
 			VolumeType:    "gp2",
 			CapacityBytes: util.GiBToBytes(4),
@@ -302,7 +296,7 @@ func TestDeleteVolume(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
+			c := newCloud(t, mockOscInterface)
 
 			mockOscInterface.EXPECT().DeleteVolume(gomock.Any(), gomock.Eq(osc.DeleteVolumeRequest{VolumeId: tc.volumeID})).
 				Return(&osc.DeleteVolumeResponse{}, tc.expErr)
@@ -345,10 +339,7 @@ func TestAttachVolume(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithCancel(t.Context())
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 			vol := osc.Volume{
 				VolumeId: tc.volumeID,
 				LinkedVolumes: []osc.LinkedVolume{
@@ -357,7 +348,7 @@ func TestAttachVolume(t *testing.T) {
 			}
 
 			mockOscInterface.EXPECT().ReadVms(gomock.Any(), gomock.Eq(osc.ReadVmsRequest{
-				Filters: &osc.FiltersVm{VmIds: &[]string{tc.nodeID}},
+				Filters: &osc.FiltersVm{VmIds: &[]string{tc.nodeID}}, ResultsPerPage: new(1),
 			})).Return(newDescribeInstancesOutput(tc.nodeID), nil)
 			mockOscInterface.EXPECT().LinkVolume(gomock.Any(), gomock.Eq(osc.LinkVolumeRequest{
 				DeviceName: "/dev/xvdb",
@@ -370,7 +361,7 @@ func TestAttachVolume(t *testing.T) {
 					ResultsPerPage: new(1),
 				})).Return(&osc.ReadVolumesResponse{Volumes: &[]osc.Volume{vol}}, nil)
 			}
-			devicePath, err := c.AttachVolume(ctx, tc.volumeID, tc.nodeID)
+			devicePath, err := c.AttachVolume(t.Context(), tc.volumeID, tc.nodeID)
 			if tc.expErr != nil {
 				require.Error(t, err)
 			} else {
@@ -416,10 +407,7 @@ func TestDetachVolume(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithCancel(t.Context())
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 
 			vol := osc.Volume{
 				VolumeId:      tc.volumeID,
@@ -441,7 +429,7 @@ func TestDetachVolume(t *testing.T) {
 				},
 			}
 			mockOscInterface.EXPECT().ReadVms(gomock.Any(), gomock.Eq(osc.ReadVmsRequest{
-				Filters: &osc.FiltersVm{VmIds: &[]string{tc.nodeID}},
+				Filters: &osc.FiltersVm{VmIds: &[]string{tc.nodeID}}, ResultsPerPage: new(1),
 			})).Return(vm, nil)
 			mockOscInterface.EXPECT().ReadVolumes(gomock.Any(), gomock.Eq(osc.ReadVolumesRequest{
 				Filters: &osc.FiltersVolume{VolumeIds: &[]string{tc.volumeID}},
@@ -460,7 +448,7 @@ func TestDetachVolume(t *testing.T) {
 					})).Return(&osc.ReadVolumesResponse{Volumes: &[]osc.Volume{detached}}, nil)
 				}
 			}
-			err := c.DetachVolume(ctx, tc.volumeID, tc.nodeID)
+			err := c.DetachVolume(t.Context(), tc.volumeID, tc.nodeID)
 			if tc.expErr != nil {
 				require.Error(t, err)
 			} else {
@@ -521,10 +509,7 @@ func TestCheckCreatedVolume(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithCancel(t.Context())
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 			if tc.firstState == "" {
 				tc.firstState = osc.VolumeStateAvailable
 			}
@@ -545,7 +530,7 @@ func TestCheckCreatedVolume(t *testing.T) {
 				)
 			}
 
-			vol, err := c.CheckCreatedVolume(ctx, tc.volumeName)
+			vol, err := c.CheckCreatedVolume(t.Context(), tc.volumeName)
 			if tc.expErr != nil {
 				require.Error(t, err)
 			} else {
@@ -599,10 +584,7 @@ func TestGetVolumeByID(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithCancel(t.Context())
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 
 			res := osc.ReadVolumesResponse{
 				Volumes: &[]osc.Volume{},
@@ -623,7 +605,7 @@ func TestGetVolumeByID(t *testing.T) {
 				ResultsPerPage: new(1),
 			})).Return(&res, nil)
 
-			vol, err := c.GetVolumeByID(ctx, tc.volumeID)
+			vol, err := c.GetVolumeByID(t.Context(), tc.volumeID)
 			if tc.expErr != nil {
 				require.ErrorIs(t, err, tc.expErr)
 			} else {
@@ -651,10 +633,7 @@ func TestCreateSnapshot(t *testing.T) {
 
 		mockCtrl := gomock.NewController(t)
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
-		ctx, cancel := context.WithCancel(t.Context())
-		defer cancel()
-		c.Start(ctx)
+		c := newCloud(t, mockOscInterface)
 
 		inQueue := osc.Snapshot{}
 		inQueue.SnapshotId = snapID
@@ -688,7 +667,7 @@ func TestCreateSnapshot(t *testing.T) {
 			),
 		)
 
-		snapshot, err := c.CreateSnapshot(ctx, snapName, volumeID, &SnapshotOptions{
+		snapshot, err := c.CreateSnapshot(t.Context(), snapName, volumeID, &SnapshotOptions{
 			Tags: map[string]string{
 				"foo": "bar",
 			},
@@ -706,10 +685,7 @@ func TestCreateSnapshot(t *testing.T) {
 
 		mockCtrl := gomock.NewController(t)
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
-		ctx, cancel := context.WithCancel(t.Context())
-		defer cancel()
-		c.Start(ctx)
+		c := newCloud(t, mockOscInterface)
 
 		firstSnap := osc.Snapshot{
 			SnapshotId: snapID,
@@ -731,7 +707,7 @@ func TestCreateSnapshot(t *testing.T) {
 			mockOscInterface.EXPECT().ReadSnapshots(gomock.Any(), gomock.Any()).Return(nil, errors.New("error")),
 		)
 
-		snapshot, err := c.CreateSnapshot(ctx, snapName, volumeID, &SnapshotOptions{
+		snapshot, err := c.CreateSnapshot(t.Context(), snapName, volumeID, &SnapshotOptions{
 			Tags: map[string]string{
 				SnapshotNameTagKey: snapName,
 			},
@@ -765,7 +741,7 @@ func TestDeleteSnapshot(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
+			c := newCloud(t, mockOscInterface)
 
 			ctx := t.Context()
 			mockOscInterface.EXPECT().DeleteSnapshot(gomock.Any(), gomock.Any()).Return(&osc.DeleteSnapshotResponse{}, tc.expErr)
@@ -826,10 +802,7 @@ func TestCheckCreatedSnapshot(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithCancel(t.Context())
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 
 			firstSnap := osc.Snapshot{
 				SnapshotId: tc.snapshotOptions.Tags[SnapshotNameTagKey],
@@ -845,7 +818,7 @@ func TestCheckCreatedSnapshot(t *testing.T) {
 				)
 			}
 
-			_, err := c.CheckCreatedSnapshot(ctx, tc.snapshotOptions.Tags[SnapshotNameTagKey])
+			_, err := c.CheckCreatedSnapshot(t.Context(), tc.snapshotOptions.Tags[SnapshotNameTagKey])
 			if tc.expErr != nil {
 				require.Error(t, err)
 			} else {
@@ -883,10 +856,7 @@ func TestGetSnapshotByID(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithCancel(t.Context())
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 
 			oscsnapshot := osc.Snapshot{}
 			oscsnapshot.SnapshotId = tc.snapshotID
@@ -902,7 +872,7 @@ func TestGetSnapshotByID(t *testing.T) {
 				ResultsPerPage: new(1),
 			})).Return(&res, nil)
 
-			_, err := c.GetSnapshotByID(ctx, tc.snapshotID)
+			_, err := c.GetSnapshotByID(t.Context(), tc.snapshotID)
 			if tc.expErr != nil {
 				require.ErrorIs(t, err, tc.expErr)
 			} else {
@@ -947,7 +917,7 @@ func TestListSnapshots(t *testing.T) {
 		mockCtrl := gomock.NewController(t)
 		defer mockCtrl.Finish()
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
+		c := newCloud(t, mockOscInterface)
 
 		ctx := t.Context()
 		mockOscInterface.EXPECT().ReadSnapshots(gomock.Any(), gomock.Eq(osc.ReadSnapshotsRequest{
@@ -990,7 +960,7 @@ func TestListSnapshots(t *testing.T) {
 		mockCtrl := gomock.NewController(t)
 		defer mockCtrl.Finish()
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
+		c := newCloud(t, mockOscInterface)
 
 		ctx := t.Context()
 		mockOscInterface.EXPECT().ReadSnapshots(gomock.Any(), gomock.Eq(osc.ReadSnapshotsRequest{
@@ -1034,7 +1004,7 @@ func TestListSnapshots(t *testing.T) {
 		mockCtrl := gomock.NewController(t)
 		defer mockCtrl.Finish()
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
+		c := newCloud(t, mockOscInterface)
 
 		ctx := t.Context()
 		mockOscInterface.EXPECT().ReadSnapshots(gomock.Any(), gomock.Eq(osc.ReadSnapshotsRequest{
@@ -1078,7 +1048,7 @@ func TestListSnapshots(t *testing.T) {
 		mockCtrl := gomock.NewController(t)
 		defer mockCtrl.Finish()
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
+		c := newCloud(t, mockOscInterface)
 
 		ctx := t.Context()
 		mockOscInterface.EXPECT().ReadSnapshots(gomock.Any(), gomock.Eq(osc.ReadSnapshotsRequest{
@@ -1123,7 +1093,7 @@ func TestListSnapshots(t *testing.T) {
 		mockCtrl := gomock.NewController(t)
 		defer mockCtrl.Finish()
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
+		c := newCloud(t, mockOscInterface)
 
 		ctx := t.Context()
 		mockOscInterface.EXPECT().ReadSnapshots(gomock.Any(), gomock.Eq(osc.ReadSnapshotsRequest{
@@ -1165,7 +1135,7 @@ func TestListSnapshots(t *testing.T) {
 		mockCtrl := gomock.NewController(t)
 		defer mockCtrl.Finish()
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
+		c := newCloud(t, mockOscInterface)
 
 		ctx := t.Context()
 
@@ -1182,7 +1152,7 @@ func TestListSnapshots(t *testing.T) {
 		mockCtrl := gomock.NewController(t)
 		defer mockCtrl.Finish()
 		mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-		c := newCloud(mockOscInterface)
+		c := newCloud(t, mockOscInterface)
 
 		ctx := t.Context()
 
@@ -1193,14 +1163,20 @@ func TestListSnapshots(t *testing.T) {
 	})
 }
 
-func newCloud(mock *mocks_osc.MockClient) *cloud {
-	return &cloud{
+func newCloud(t *testing.T, mock *mocks_osc.MockClient) *cloud {
+	t.Helper()
+	c := &cloud{
 		region:          defaultRegion,
 		dm:              dm.NewDeviceManager(),
 		client:          mock,
 		snapshotWatcher: batch.NewSnapshotBatcherByID(time.Second, mock),
 		volumeWatcher:   batch.NewVolumeBatcherByID(time.Second, mock),
+		vmWatcher:       batch.NewVmBatcherByID(time.Second, mock),
 	}
+	ctx, cancel := context.WithCancel(t.Context())
+	c.Start(ctx)
+	t.Cleanup(cancel)
+	return c
 }
 
 func newDescribeInstancesOutput(nodeID string) *osc.ReadVmsResponse {
@@ -1289,10 +1265,7 @@ func TestResizeVolume(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 
 			if !cmp.Equal(tc.existingVolume, osc.Volume{}) || tc.existingVolumeError != nil {
 				mockOscInterface.EXPECT().ReadVolumes(gomock.Any(), gomock.Any()).Return(
@@ -1328,7 +1301,7 @@ func TestResizeVolume(t *testing.T) {
 				).AnyTimes()
 			}
 
-			newSize, err := c.ResizeVolume(ctx, tc.volumeID, util.GiBToBytes(tc.reqSizeGiB))
+			newSize, err := c.ResizeVolume(t.Context(), tc.volumeID, util.GiBToBytes(tc.reqSizeGiB))
 			if tc.expErr != nil {
 				require.Error(t, err)
 			} else {
@@ -1517,10 +1490,7 @@ func TestUpdateVolume(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			mockCtrl := gomock.NewController(t)
 			mockOscInterface := mocks_osc.NewMockClient(mockCtrl)
-			c := newCloud(mockOscInterface)
-			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
-			defer cancel()
-			c.Start(ctx)
+			c := newCloud(t, mockOscInterface)
 
 			tc.existingVolume.VolumeId = volumeID
 			mockOscInterface.EXPECT().ReadVolumes(gomock.Any(), gomock.Any()).Return(
@@ -1567,7 +1537,7 @@ func TestUpdateVolume(t *testing.T) {
 				})).Return(&osc.CreateTagsResponse{}, nil)
 			}
 
-			err := c.UpdateVolume(ctx, volumeID, tc.reqNewType, tc.reqNewIOPS, tc.reqNewIOPSPerGB)
+			err := c.UpdateVolume(t.Context(), volumeID, tc.reqNewType, tc.reqNewIOPS, tc.reqNewIOPSPerGB)
 			if tc.expErr != nil {
 				require.Error(t, err)
 			} else {

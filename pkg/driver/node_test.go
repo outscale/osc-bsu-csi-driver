@@ -25,7 +25,7 @@ import (
 	"time"
 
 	"github.com/container-storage-interface/spec/lib/go/csi"
-	"github.com/outscale/goutils/sdk/metadata/mocks_metadata"
+	"github.com/outscale/goutils/sdk/mocks_metadata"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/consts"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/internal"
 	"github.com/outscale/osc-bsu-csi-driver/pkg/driver/luks"
@@ -1864,8 +1864,7 @@ func TestNodeGetInfo(t *testing.T) {
 			mockCtl := gomock.NewController(t)
 			defer mockCtl.Finish()
 
-			mocks_metadata.Setup()
-			defer mocks_metadata.Teardown()
+			metaMock := mocks_metadata.NewClient(t)
 
 			mocks_metadata.MockDevideMappings(tc.mappings)
 
@@ -1885,6 +1884,7 @@ func TestNodeGetInfo(t *testing.T) {
 				inFlight:          internal.NewInFlight(),
 				nodes:             sif.Core().V1().Nodes().Lister(),
 				volumeAttachments: sif.Storage().V1().VolumeAttachments().Lister(),
+				metadata:          metaMock,
 			}
 			sif.StartWithContext(t.Context())
 			_ = sif.WaitForCacheSyncWithContext(t.Context())

@@ -11,9 +11,10 @@ require (
 	github.com/kubernetes-csi/external-snapshotter/client/v8 v8.6.0
 	github.com/onsi/ginkgo/v2 v2.32.1
 	github.com/onsi/gomega v1.40.0
-	github.com/outscale/goutils/k8s v0.0.6
-	github.com/outscale/goutils/sdk v0.0.13
-	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.7
+	github.com/outscale/goutils/k8s v0.0.8
+	github.com/outscale/goutils/sdk v0.0.15
+	github.com/outscale/osc-sdk-go/services/metadata/v3 v3.0.0
+	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0
 	github.com/prometheus/client_golang v1.24.1
 	github.com/rs/xid v1.6.0
 	github.com/samber/lo v1.53.0
@@ -99,7 +100,7 @@ require (
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/opencontainers/go-digest v1.0.0 // indirect
 	github.com/opencontainers/selinux v1.13.1 // indirect
-	github.com/outscale/osc-sdk-go/v3 v3.0.0-rc.7 // indirect
+	github.com/outscale/osc-sdk-go/v3 v3.0.0 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/prometheus/client_model v0.6.2 // indirect
 	github.com/prometheus/common v0.70.1 // indirect

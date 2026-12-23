@@ -20,6 +20,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"runtime"
+	"strings"
 )
 
 // These are set during build time via -ldflags
@@ -53,4 +54,12 @@ func GetVersionJSON() (string, error) {
 		return "", err
 	}
 	return string(marshalled), nil
+}
+
+func GetUserAgent() string {
+	v := driverVersion
+	if !strings.HasPrefix(v, "v") {
+		v = "dev"
+	}
+	return "osc-bsu-csi-driver/" + v
 }

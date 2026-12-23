@@ -186,14 +186,7 @@ var _ Cloud = &cloud{}
 // NewCloud returns a new instance of Outscale cloud using the default backoff policy.
 // It panics if session is invalid
 func NewCloud(ctx context.Context, opts options.CloudOptions) (Cloud, error) {
-	// Set User-Agent with name and version of the CSI driver
-	version := util.GetVersion()
-	v := version.DriverVersion
-	if !strings.HasPrefix(v, "v") {
-		v = "dev"
-	}
-	ua := "osc-bsu-csi-driver/" + v
-	profile, client, err := sdk.NewSDKClient(ctx, ua, opts.SDKOptions)
+	profile, client, err := sdk.NewSDKClient(ctx, util.GetUserAgent(), opts.SDKOptions)
 	if err != nil {
 		return nil, fmt.Errorf("init cloud: %w", err)
 	}

@@ -2,11 +2,13 @@ package metrics
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"time"
 
-	"github.com/outscale/goutils/sdk/metadata"
+	"github.com/outscale/goutils/k8s/sdk"
 	"github.com/outscale/osc-bsu-csi-driver/cmd/options"
+	"github.com/outscale/osc-bsu-csi-driver/pkg/util"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"golang.org/x/time/rate"
@@ -27,7 +29,11 @@ type Manager struct {
 }
 
 func NewManager(ctx context.Context, node, driver string, opts options.MetricsOptions) (*Manager, error) {
-	instanceID, err := metadata.GetInstanceID(ctx)
+	meta, err := sdk.NewMetadataClient(ctx, util.GetUserAgent())
+	if err != nil {
+		return nil, fmt.Errorf("new metadata client: %w", err)
+	}
+	instanceID, err := meta.GetInstanceID(ctx)
 	if err != nil {
 		return nil, err
 	}

@@ -179,6 +179,7 @@ type cloud struct {
 
 	snapshotWatcher *batch.BatcherByID[osc.Snapshot]
 	volumeWatcher   *batch.BatcherByID[osc.Volume]
+	vmWatcher       *batch.BatcherByID[osc.Vm]
 }
 
 var _ Cloud = &cloud{}
@@ -210,12 +211,14 @@ func NewCloud(ctx context.Context, opts options.CloudOptions) (Cloud, error) {
 		opts:            opts,
 		snapshotWatcher: batch.NewSnapshotBatcherByID(interval, client),
 		volumeWatcher:   batch.NewVolumeBatcherByID(interval, client),
+		vmWatcher:       batch.NewVmBatcherByID(interval, client),
 	}, nil
 }
 
 func (c *cloud) Start(ctx context.Context) {
 	go c.snapshotWatcher.Run(ctx)
 	go c.volumeWatcher.Run(ctx)
+	go c.vmWatcher.Run(ctx)
 }
 
 func computeIOPS(iopsPerGB, capacityGiB int) int {
@@ -727,21 +730,14 @@ func (c *cloud) getVolume(ctx context.Context, request osc.ReadVolumesRequest) (
 
 // Pagination not supported
 func (c *cloud) getVm(ctx context.Context, vmID string) (*osc.Vm, error) {
-	resp, err := c.client.ReadVms(ctx, osc.ReadVmsRequest{
-		Filters: &osc.FiltersVm{
-			VmIds: &[]string{vmID},
-		},
-	})
-	if err != nil {
-		return nil, fmt.Errorf("list instances: %w", err)
-	}
-
-	vms := *resp.Vms
-	switch len(vms) {
-	case 0:
+	vm, err := c.vmWatcher.Read(ctx, vmID)
+	switch {
+	case errors.Is(err, batch.ErrNotFound):
 		return nil, ErrNotFound
+	case err != nil:
+		return nil, fmt.Errorf("get VM: %w", err)
 	default:
-		return &vms[0], nil
+		return vm, nil
 	}
 }
 

@@ -171,8 +171,8 @@ github.com/opencontainers/go-digest v1.0.0 h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8
 github.com/opencontainers/go-digest v1.0.0/go.mod h1:0JzlMkj0TRzQZfJkVvzbP0HBR3IKzErnv2BNG4W4MAM=
 github.com/opencontainers/selinux v1.13.1 h1:A8nNeceYngH9Ow++M+VVEwJVpdFmrlxsN22F+ISDCJE=
 github.com/opencontainers/selinux v1.13.1/go.mod h1:S10WXZ/osk2kWOYKy1x2f/eXF5ZHJoUs8UU/2caNRbg=
-github.com/outscale/goutils/k8s v0.0.8 h1:soyY+9eq6koGX0VTk5M3jb+u7sGaA7+RTZXR4hIwVog=
-github.com/outscale/goutils/k8s v0.0.8/go.mod h1:oRXk88mFURs/rD/4DIV2uYbtMkr5ZQfvU7ZEQTox1Bs=
+github.com/outscale/goutils/k8s v0.0.9 h1:jf5+mVy9rrv3PP5l817pt69WdyLOq2RFtrLgwDetqJY=
+github.com/outscale/goutils/k8s v0.0.9/go.mod h1:oRXk88mFURs/rD/4DIV2uYbtMkr5ZQfvU7ZEQTox1Bs=
 github.com/outscale/goutils/sdk v0.0.15 h1:eOhDvk60uTbflBXmPqSD9mD/z4jYvt98pUzh1NhvPJc=
 github.com/outscale/goutils/sdk v0.0.15/go.mod h1:p0d/I1C54gNEAnSdxmoA+KPMykKnNXxl0cGDv31oqho=
 github.com/outscale/kubernetes-csi-test/v5 v5.4.0-outscale h1:WB9CqCemzvwM7VIf3JYL4Y+gnFWCS/pisVBCNWmIqnQ=

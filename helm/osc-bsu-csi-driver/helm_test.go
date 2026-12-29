@@ -103,6 +103,9 @@ func TestHelmTemplate_Deployment(t *testing.T) {
 			"--endpoint=$(CSI_ENDPOINT)",
 			"--v=3",
 			"--iops-on-resize=tag",
+			"--oapi-retry-wait-min=1s",
+			"--oapi-retry-wait-max=30s",
+			"--oapi-retry-count=5",
 			"--http-endpoint=:8084",
 		}, manager.Args)
 		assert.Equal(t, []corev1.EnvVar{
@@ -122,10 +125,6 @@ func TestHelmTemplate_Deployment(t *testing.T) {
 				},
 			}},
 			{Name: "OSC_REGION", Value: "eu-west2"},
-			{Name: "READ_STATUS_INTERVAL", Value: "2s"},
-			{Name: "BACKOFF_DURATION", Value: "1s"},
-			{Name: "BACKOFF_FACTOR", Value: "2"},
-			{Name: "BACKOFF_STEPS", Value: "5"},
 		}, manager.Env)
 		assert.Equal(t, corev1.ResourceRequirements{
 			Requests: nil,
@@ -414,6 +413,31 @@ func TestHelmTemplate_Deployment(t *testing.T) {
 				continue
 			}
 			assert.Contains(t, container.Args, "--feature-gates=VolumeAttributesClass=true", container.Name)
+		}
+	})
+
+	t.Run("Read interval flag is not added for old versions", func(t *testing.T) {
+		dep := getDeployment(
+			t,
+			"driver.tag=v1.13.3@sha256:foo",
+		)
+		for _, container := range dep.Spec.Template.Spec.Containers {
+			if container.Name != "osc-plugin" {
+				continue
+			}
+			assert.NotContains(t, container.Args, "--oapi-read-interval=2s", container.Name)
+		}
+	})
+	t.Run("Read interval flag is added for new versions", func(t *testing.T) {
+		dep := getDeployment(
+			t,
+			"driver.tag=v1.13.4@sha256:foo",
+		)
+		for _, container := range dep.Spec.Template.Spec.Containers {
+			if container.Name != "osc-plugin" {
+				continue
+			}
+			assert.Contains(t, container.Args, "--oapi-read-interval=2s", container.Name)
 		}
 	})
 }

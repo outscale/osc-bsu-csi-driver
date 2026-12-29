@@ -71,6 +71,18 @@ spec:
             {{- if ne .Values.driver.updateIOPSOnResize "" }}
             - --iops-on-resize={{ .Values.driver.updateIOPSOnResize }}
             {{- end }}
+            {{- if .Values.controller.readStatusInterval }}
+            - --oapi-read-interval={{ .Values.controller.readStatusInterval }}
+            {{- end }}
+            {{- if .Values.cloud.backoff.duration }}
+            - --oapi-retry-wait-min={{ .Values.cloud.backoff.duration }}
+            {{- end }}
+            {{- if .Values.cloud.backoff.durationMax }}
+            - --oapi-retry-wait-max={{ .Values.cloud.backoff.durationMax }}
+            {{- end }}
+            {{- if .Values.cloud.backoff.steps }}
+            - --oapi-retry-count={{ .Values.cloud.backoff.steps }}
+            {{- end }}
           {{- if .Values.controller.metrics }}
             - --http-endpoint=:{{ .Values.controller.metricsPort }}
           ports:
@@ -101,14 +113,6 @@ spec:
             - name: OSC_REGION
               value: {{ .Values.cloud.region }}
             {{- end }}
-            - name: READ_STATUS_INTERVAL
-              value: "{{ .Values.controller.readStatusInterval }}"
-            - name: BACKOFF_DURATION
-              value: "{{ .Values.cloud.backoff.duration }}"
-            - name: BACKOFF_FACTOR
-              value: "{{ .Values.cloud.backoff.factor }}"
-            - name: BACKOFF_STEPS
-              value: "{{ .Values.cloud.backoff.steps }}"
             {{- if .Values.cloud.httpsProxy }}
             - name: HTTPS_PROXY
               value: {{ .Values.cloud.httpsProxy }}

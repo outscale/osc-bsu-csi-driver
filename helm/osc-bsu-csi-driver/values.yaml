@@ -86,13 +86,15 @@ cloud:
   backoff:
     # -- Wait before the first retry
     duration: "1s"
-    # -- Factor by which to multiply the duration between each try
+    # -- Maximum wait between tries
+    durationMax: "30s"
+    # -- Factor by which to multiply the duration between each try (deprecated)
     factor: "2"
     # -- Maximum number of tries in case on failure
     steps: "5"
 
 controller:
-  # -- The delay between two read calls while checking for a volume/snapshot status.
+  # -- The delay between two read calls while checking for a volume/snapshot status (requires CSI driver v1.14.0 or later)
   readStatusInterval: 2s
   # -- Number of replicas to deploy
   replicas: 2

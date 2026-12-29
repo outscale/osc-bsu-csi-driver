@@ -18,6 +18,7 @@ limitations under the License.
 package cloud
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -193,10 +194,7 @@ func NewCloud(ctx context.Context, opts options.CloudOptions) (Cloud, error) {
 	}
 	klog.V(1).InfoS("Region: " + profile.Region)
 
-	interval, err := time.ParseDuration(util.Getenv("READ_STATUS_INTERVAL", "2s"))
-	if err != nil {
-		interval = 2 * time.Second
-	}
+	interval := cmp.Or(opts.SDKOptions.ReadInterval, sdk.DefaultReadInterval)
 	return &cloud{
 		region:          profile.Region,
 		dm:              dm.NewDeviceManager(),
